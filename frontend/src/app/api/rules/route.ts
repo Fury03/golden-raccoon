@@ -5,15 +5,21 @@ import { assertApprovalOnly } from "@/server/security/policy";
 import { checkRateLimit } from "@/server/security/rateLimit";
 import { getUserRuleRecord, upsertUserRuleRecord } from "@/server/storage";
 
+const chainAwareAssetKeyPattern = /^(evm:|stellar:|classic:|contract:)?[A-Za-z0-9:_-]+$/;
+
 const ruleSchema = z.object({
   walletAddress: z.string().min(1),
   maxRiskScore: z.number().min(0).max(100),
   maxTradePercent: z.number().min(0).max(100),
   maxMemeExposurePercent: z.number().min(0).max(100),
-  maxDailyTransactionValueUsd: z.number().min(0).optional(),
+  maxDailyTransactionValueUsd: z.number().min(0).max(1_000_000).optional(),
+  maxSingleTokenExposurePercent: z.number().min(0).max(100).optional(),
+  minStableReservePercent: z.number().min(0).max(100).optional(),
+  minLiquidityUsd: z.number().min(0).optional(),
   maxSlippageBps: z.number().min(0).max(10_000).optional(),
   allowedChains: z.array(z.string().min(1)).optional(),
-  blockedTokens: z.array(z.string().min(1)).optional(),
+  blockedTokens: z.array(z.string().regex(chainAwareAssetKeyPattern, "Blocked token must be chain-aware key (e.g. stellar:CODE:ISSUER, contract:C...)")).optional(),
+  blockedCategories: z.array(z.string().min(1)).optional(),
   allowedActions: z
     .array(z.enum(["hold", "watch", "reduce_exposure", "swap_to_stable", "avoid", "manual_review", "prepare_transaction", "no_action"]))
     .optional(),

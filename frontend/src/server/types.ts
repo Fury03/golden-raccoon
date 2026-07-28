@@ -298,9 +298,13 @@ export type UserRule = {
   maxTradePercent: number;
   maxMemeExposurePercent: number;
   maxDailyTransactionValueUsd?: number;
+  maxSingleTokenExposurePercent?: number;
+  minStableReservePercent?: number;
+  minLiquidityUsd?: number;
   maxSlippageBps?: number;
   allowedChains?: string[];
   blockedTokens?: string[];
+  blockedCategories?: string[];
   allowedActions?: AgentRecommendedAction[];
   autoExecute: boolean;
   createdAt: string;
