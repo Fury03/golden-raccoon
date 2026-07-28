@@ -312,7 +312,19 @@ export function upsertUserRuleRecord(input: UserRule) {
   const defaults = getDefaultRules(input.walletAddress);
   const record: UserRule = {
     ...defaults,
-    ...input,
+    walletAddress: input.walletAddress,
+    maxRiskScore: input.maxRiskScore,
+    maxTradePercent: input.maxTradePercent,
+    maxMemeExposurePercent: input.maxMemeExposurePercent,
+    maxDailyTransactionValueUsd: input.maxDailyTransactionValueUsd ?? defaults.maxDailyTransactionValueUsd,
+    maxSingleTokenExposurePercent: input.maxSingleTokenExposurePercent ?? defaults.maxSingleTokenExposurePercent,
+    minStableReservePercent: input.minStableReservePercent ?? defaults.minStableReservePercent,
+    minLiquidityUsd: input.minLiquidityUsd ?? defaults.minLiquidityUsd,
+    maxSlippageBps: input.maxSlippageBps ?? defaults.maxSlippageBps,
+    allowedChains: input.allowedChains ?? defaults.allowedChains,
+    blockedTokens: input.blockedTokens ?? defaults.blockedTokens,
+    blockedCategories: input.blockedCategories ?? defaults.blockedCategories,
+    allowedActions: input.allowedActions ?? defaults.allowedActions,
     autoExecute: false,
     createdAt,
   };
